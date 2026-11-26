@@ -63,10 +63,10 @@ HEROES = [
   "WHY IT MATTERS: China faces 20%, the highest rate, and it could rise to 40% if the trade truce fails. EU 15%, Vietnam 20%, India 17%.",
   "USTR · Reuters", "C", "GLOBAL", "20%", "tariff"),
  (2, "SEOUL · MARKETS", "KOSPI CRASHES 6.2% IN AI CHIP SELLOFF",
-  "Seoul index falls 308.52 points to 4,697.51. Samsung -9.87%, SK Hynix -11.05% as AI spending doubts spread.",
+  "WHY IT MATTERS: The AI rally is cracking — Samsung -9.87%, SK Hynix -11.05% as spending doubts spread. Kospi falls 308.52 to 4,697.51.",
   "Korea Exchange · Reuters", "C", "EAST ASIA", "-6.2%", "chart"),
  (3, "JIUQUAN · SPACE", "FIRST FOREIGN ASTRONAUT BOARDS TIANGONG",
-  "Shenzhou-24 launches 08:18 and docks in about 3.5 hours. Pakistan's Muhammad Zeeshan Ali, 40, joins the station crew.",
+  "WHY IT MATTERS: First foreign astronaut on Tiangong — Pakistan's Zeeshan Ali, 40, joins the crew. Shenzhou-24 docks in about 3.5 hours.",
   "Xinhua · Reuters", "C", "EAST ASIA", "08:18", "rocket"),
 ]
 CARDS = [
@@ -221,8 +221,8 @@ def draw_scene(d, key, x, y, w, h, badge):
             d.rectangle([cx - 2, y + 4, cx + 2, y + h - 10], fill=(255, 255, 255))
         f = fb(13 if len(badge) <= 5 else 11)
         tw = d.textlength(badge, font=f)
-        d.rectangle([x + w - tw - 12, y + h - 18, x + w - 2, y + h - 2], fill=(20, 20, 20))
-        d.text((x + w - tw - 7, y + h - 17), badge, font=f, fill=(255, 255, 255))
+        d.rectangle([x + w - tw - 12 - 24, y + h - 18, x + w - 2 - 24, y + h - 2], fill=(20, 20, 20))
+        d.text((x + w - tw - 7 - 24, y + h - 17), badge, font=f, fill=(255, 255, 255))
         return
     if key == "tariff":
         scene_base(d, x, y, w, h, (27, 42, 74), (150, 60, 40))
@@ -355,10 +355,10 @@ def render():
         d.rectangle([x0 + hw - wch - 6, y0 + 8, x0 + hw - 6, y0 + 26], fill=chip)
         d.text((x0 + hw - wch - 1, y0 + 10), cert, font=f2, fill=(255, 255, 255))
         d.text((x0 + 8, y0 + 68), kick, font=fb(11), fill=RED)
-        lines, _ = fit_lines(d, head, fb(24), hw - 16, 2)
+        lines, hfont = fit_lines(d, head, fb(24), hw - 16, 2)
         yy = y0 + 84
         for ln in lines:
-            d.text((x0 + 8, yy), ln, font=fb(24), fill=INK); yy += 26
+            d.text((x0 + 8, yy), ln, font=hfont, fill=INK); yy += hfont.size + 2
         dlines = wrap(d, deck, fr(11), hw - 16)[:3]
         yy = y0 + 134
         for ln in dlines:
